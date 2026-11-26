@@ -13,9 +13,9 @@ function Experience() {
         Experience
       </motion.h2>
       <div>
-        {EXPERIENCES.map((experience, index) => (
+        {EXPERIENCES.map((experience) => (
           <div
-            key={index}
+            key={experience.company}
             className="mb-8 flex flex-wrap lg:justify-center px-2"
           >
             <motion.div
@@ -24,7 +24,9 @@ function Experience() {
               transition={{ duration: 1 }}
               className="w-full lg:w-1/4"
             >
-              <p className="mb-2 text-sm text-neutral-200">{experience.year}</p>
+              <p className="mb-2 text-sm text-neutral-200">
+                {experience.year}
+              </p>
             </motion.div>
             <motion.div
               whileInView={{ opacity: 1, x: 0 }}
@@ -40,20 +42,22 @@ function Experience() {
               </h5>
               <div className="mb-4 text-netural-400 ">
                 <ol>
-                  {experience.description.split("•").map(
-                    (sentence, idx) =>
-                      sentence.trim() && (
-                        <li className="mx-2 mb-4" key={idx}>
-                          {sentence.trim()}.
-                        </li>
-                      )
-                  )}
+                  {experience.description
+                    .split("\n")
+                    .map(
+                      (sentence, idx) =>
+                        sentence.trim() && (
+                          <li className="mx-2 mb-4" key={idx}>
+                            {sentence.trim()}
+                          </li>
+                        )
+                    )}
                 </ol>
               </div>
-              {experience.technologies?.map((tech, index) => (
+              {experience.technologies?.map((tech) => (
                 <span
                   className="mr-2 rounded bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-800"
-                  key={index}
+                  key={tech}
                 >
                   {tech}
                 </span>

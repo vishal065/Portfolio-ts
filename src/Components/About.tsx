@@ -11,21 +11,24 @@ function About() {
         transition={{ duration: 0.6 }}
         className="my-20 text-center text-4xl"
       >
-        About <span className=" text-neutral-400"> me</span>
+        About <span className=" text-neutral-400">me</span>
       </motion.h2>
-      <div className="flex flex-wrap">
+      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
         <motion.div
           whileInView={{ opacity: 1, x: 0 }}
           initial={{ opacity: 0, x: -100 }}
           transition={{ duration: 0.7 }}
-          className="w-full lg:w-1/2 lg:px-8 "
+          className="flex w-full items-center justify-center lg:px-8"
         >
-          <div className="flex items-center justify-center ">
+          <div className="flex w-full items-center justify-center lg:h-full">
             <img
-              className="rounded-2xl p-2 xl:h-[26rem] "
+              className="h-auto w-full max-w-lg rounded-2xl p-2 object-contain lg:max-h-full lg:max-w-full"
               src={aboutImg}
-              alt="A vector image of a boy coding"
+              alt="Illustration of a developer working at a laptop"
+              width={1830}
+              height={1920}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </motion.div>
@@ -33,9 +36,9 @@ function About() {
           whileInView={{ opacity: 1, x: 0 }}
           initial={{ opacity: 0, x: 100 }}
           transition={{ duration: 0.7 }}
-          className="w-full lg:w-1/2"
+          className="w-full"
         >
-          <div className="flex justify-center lg:justify-start tracking-wider leading-relaxed px-2 ">
+          <div className="flex justify-center px-2 leading-relaxed tracking-wider lg:justify-start">
             <div>
               <p className=" max-w-xl py-1">{ABOUT_TEXT}</p>
               <p className=" max-w-xl py-1">{ABOUT_TEXT_2}</p>

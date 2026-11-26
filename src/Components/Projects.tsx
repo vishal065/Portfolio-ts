@@ -13,9 +13,9 @@ function Projects() {
         Projects
       </motion.h2>
       <div>
-        {PROJECTS.map((project, index) => (
+        {PROJECTS.map((project) => (
           <div
-            key={index}
+            key={project.title}
             className="mb-8 flex flex-wrap lg:justify-center px-1.5"
           >
             <motion.div
@@ -24,18 +24,9 @@ function Projects() {
               transition={{ duration: 1 }}
               className="w-full lg:w-1/4"
             >
-              {/* {project?.image ? (
-                <img
-                  className="mb-6 rounded ml-1.5"
-                  src={project.image}
-                  width={150}
-                  height={150}
-                  alt={project.title}
-                  loading="lazy"
-                />
-              ) : (
-                ""
-              )} */}
+              {project.date && (
+                <p className="mb-2 text-sm text-neutral-200">{project.date}</p>
+              )}
             </motion.div>
             <motion.div
               whileInView={{ opacity: 1, x: 0 }}
@@ -46,22 +37,22 @@ function Projects() {
               <h5 className="mb-2 font-semibold px-2">{project.title}</h5>
               <div className="mb-2 text-netural-400 px-2">
                 <ol>
-                  {project.description.split("•").map(
-                    (sentence, idx) =>
-                      sentence.trim() && (
-                        <li className="mx-2 mb-4" key={idx}>
-                          {sentence.trim()}.
-                        </li>
-                      )
-                  )}
+                  {project.description
+                    .split("\n")
+                    .map(
+                      (sentence, idx) =>
+                        sentence.trim() && (
+                          <li className="mx-2 mb-4" key={idx}>
+                            {sentence.trim()}
+                          </li>
+                        )
+                    )}
                 </ol>
               </div>
-              {project.technologies.map((tech, i) => (
+              {project.technologies.map((tech) => (
                 <span
-                  className={`ml-3 my-3 rounded bg-neutral-900 ${
-                    index === 0 ? "px-1 text-xs" : "px-2 text-sm"
-                  } py-[2px]  font-medium text-purple-700`}
-                  key={i}
+                  className="ml-3 my-3 rounded bg-neutral-900 px-2 py-[2px] text-sm font-medium text-purple-700"
+                  key={tech}
                 >
                   {tech}
                 </span>

@@ -24,8 +24,11 @@ function About() {
             <img
               className="rounded-2xl p-2 xl:h-[26rem] "
               src={aboutImg}
-              alt="A vector image of a boy coding"
+              alt="Illustration of a developer working at a laptop"
+              width={900}
+              height={950}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </motion.div>

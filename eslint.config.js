@@ -1,41 +1,49 @@
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
 import reactPlugin from "eslint-plugin-react";
 import hooksPlugin from "eslint-plugin-react-hooks";
 import refreshPlugin from "eslint-plugin-react-refresh";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import importPlugin from "eslint-plugin-import";
-import typescriptResolver from "eslint-import-resolver-typescript";
-import reactPerf from "eslint-plugin-react-perf";
 import unusedImports from "eslint-plugin-unused-imports";
+import globals from "globals";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const tsconfigRootDir = dirname(fileURLToPath(import.meta.url));
 
 export default tseslint.config(
+  { ignores: ["**/dist/**", "**/node_modules/**"] },
   // base JS rules
   eslint.configs.recommended,
   // TypeScript rules
   tseslint.configs.recommended,
-  // React rules
-  reactPlugin.configs.recommended,
   {
-    ignores: ["dist", "node_modules", "vite.config.ts"],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      parser: "@typescript-eslint/parser",
+      parser: tsParser,
       parserOptions: {
         ecmaVersion: "latest",
         sourceType: "module",
-        project: "./tsconfig.json",
-        tsconfigRootDir: __dirname,
+        project: ["./tsconfig.app.json", "./tsconfig.node.json"],
+        tsconfigRootDir,
         ecmaFeatures: { jsx: true },
       },
-      globals: { window: "readonly", document: "readonly" },
+      globals: {
+        ...globals.browser,
+        window: "readonly",
+        document: "readonly",
+      },
     },
     settings: {
       react: { version: "detect" },
       "import/resolver": {
         node: { extensions: [".js", ".jsx", ".ts", ".tsx"] },
-        typescript: typescriptResolver,
+        typescript: {
+          project: ["./tsconfig.app.json", "./tsconfig.node.json"],
+        },
       },
     },
     plugins: {
@@ -45,10 +53,11 @@ export default tseslint.config(
       "react-refresh": refreshPlugin,
       "jsx-a11y": jsxA11y,
       import: importPlugin,
-      "react-perf": reactPerf,
       "unused-imports": unusedImports,
     },
     rules: {
+      ...reactPlugin.configs.recommended.rules,
+      "react/react-in-jsx-scope": "off",
       // React‑Hooks
       ...hooksPlugin.configs.recommended.rules,
       // Fast Refresh
@@ -56,11 +65,6 @@ export default tseslint.config(
         "warn",
         { allowConstantExport: true },
       ],
-      // Performance
-      "react-perf/jsx-no-new-object-as-prop": "error",
-      "react-perf/jsx-no-new-array-as-prop": "error",
-      "react-perf/jsx-no-new-function-as-prop": "error",
-      "react-perf/jsx-no-jsx-as-prop": "error",
       // A11y
       "jsx-a11y/anchor-is-valid": [
         "warn",

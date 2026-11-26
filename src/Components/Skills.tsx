@@ -18,8 +18,8 @@ const Skills = () => {
           transition={{ duration: 0.7 }}
           className="text-lg text-center max-w-lg  text-secondary-dark"
         >
-          Here are some of my skills on which I have been working on for the
-          past 1 years.
+          Technologies and tools I use to build full-stack applications and
+          payment systems.
         </motion.div>
         <div className="w-full flex flex-wrap justify-center mt-8 gap-8 px-1 ">
           {skills.map((skill) => (
@@ -32,19 +32,13 @@ const Skills = () => {
                 {skill.title}
               </h2>
               <div className="flex justify-center flex-wrap gap-2">
-                {skill.skills.map((item, index) => (
+                {skill.skills.map((item) => (
                   <motion.div
-                    key={index}
+                    key={item}
                     whileHover={{ scale: 1.2 }}
-                    className="text-sm font-medium text-primary-dark border border-primary-dark rounded-lg p-1.5  flex items-center gap-2"
+                    className="text-sm font-medium text-primary-dark border border-primary-dark rounded-lg p-1.5"
                   >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-6 h-6"
-                      loading="lazy"
-                    />
-                    {item.name}
+                    {item}
                   </motion.div>
                 ))}
               </div>

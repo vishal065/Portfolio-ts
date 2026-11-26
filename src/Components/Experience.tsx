@@ -13,9 +13,9 @@ function Experience() {
         Experience
       </motion.h2>
       <div>
-        {EXPERIENCES.map((experience, index) => (
+        {EXPERIENCES.map((experience) => (
           <div
-            key={index}
+            key={`${experience.company}-${experience.year}`}
             className="mb-8 flex flex-wrap lg:justify-center px-2"
           >
             <motion.div
@@ -39,16 +39,16 @@ function Experience() {
                 </span>
               </h5>
               <div className="mb-4 text-netural-400 ">
-                <ol>
-                  {experience.description.split("•").map(
+                <ul className="list-disc pl-5">
+                  {experience.description.split("\n").map(
                     (sentence, idx) =>
                       sentence.trim() && (
                         <li className="mx-2 mb-4" key={idx}>
-                          {sentence.trim()}.
+                          {sentence.trim()}
                         </li>
                       )
                   )}
-                </ol>
+                </ul>
               </div>
               {experience.technologies?.map((tech, index) => (
                 <span

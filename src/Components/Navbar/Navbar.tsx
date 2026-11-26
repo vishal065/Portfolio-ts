@@ -2,6 +2,14 @@ import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
 import "./Style.css";
 import { FaSquareXTwitter } from "react-icons/fa6";
+import { Bio } from "../../constants";
+import { getExternalUrl } from "../../utils/externalUrl";
+
+const githubUrl = getExternalUrl(import.meta.env.VITE_GITHUB, Bio.github);
+const instagramUrl = getExternalUrl(import.meta.env.VITE_INSTA, Bio.insta);
+const linkedinUrl = getExternalUrl(import.meta.env.VITE_LINKEDIN, Bio.linkedin);
+const twitterUrl = getExternalUrl(import.meta.env.VITE_X, Bio.twitter);
+
 const iconVariants = (duration = 0): Variants => ({
   initial: { y: -10 },
   animate: {
@@ -42,18 +50,14 @@ function Navbar() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          <FaGithub
-            className="rounded-md text-white"
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(
-                `${
-                  import.meta.env.VITE_GITHUB ?? "https://github.com/vishal065"
-                }`,
-                "_blank"
-              );
-            }}
-          />
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub aria-hidden="true" className="rounded-md text-white" />
+          </a>
         </motion.div>
 
         <motion.div
@@ -63,19 +67,17 @@ function Navbar() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          <FaInstagram
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(
-                `${
-                  import.meta.env.VITE_INSTA ??
-                  "https://www.instagram.com/codewithvishal06"
-                }`,
-                "_blank"
-              );
-            }}
-            className="p-1 rounded-md bg-gradient-to-r from-purple-500 via-pink-500 to-red-500"
-          />
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <FaInstagram
+              aria-hidden="true"
+              className="p-1 rounded-md bg-gradient-to-r from-purple-500 via-pink-500 to-red-500"
+            />
+          </a>
         </motion.div>
 
         <motion.div
@@ -85,19 +87,17 @@ function Navbar() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          <FaLinkedin
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(
-                `${
-                  import.meta.env.VITE_LINKEDIN ??
-                  "https://www.linkedin.com/in/das-vishal-615b1b193/"
-                }`,
-                "_blank"
-              );
-            }}
-            className="rounded-md text-blue-500"
-          />
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin
+              aria-hidden="true"
+              className="rounded-md text-blue-500"
+            />
+          </a>
         </motion.div>
         <motion.div
           variants={iconVariants(3.4)}
@@ -106,16 +106,17 @@ function Navbar() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
-          <FaSquareXTwitter
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(
-                `${import.meta.env.VITE_X ?? "https://x.com/CodeWithVishal6"}`,
-                "_blank"
-              );
-            }}
-            className="rounded-md text-black bg-white"
-          />
+          <a
+            href={twitterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
+            <FaSquareXTwitter
+              aria-hidden="true"
+              className="rounded-md text-black bg-white"
+            />
+          </a>
         </motion.div>
       </div>
     </nav>

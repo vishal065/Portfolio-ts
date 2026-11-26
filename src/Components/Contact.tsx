@@ -1,50 +1,69 @@
 import { FaInstagram } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { useRef } from "react";
-import emailjs from "@emailjs/browser";
+import { useRef, useState, type FormEvent } from "react";
 import { toast, Bounce } from "react-toastify";
+import { Bio, CONTACT } from "../constants";
+import { getExternalUrl } from "../utils/externalUrl";
+
+const githubUrl = getExternalUrl(import.meta.env.VITE_GITHUB, Bio.github);
+const instagramUrl = getExternalUrl(import.meta.env.VITE_INSTA, Bio.insta);
+const linkedinUrl = getExternalUrl(import.meta.env.VITE_LINKEDIN, Bio.linkedin);
+const twitterUrl = getExternalUrl(import.meta.env.VITE_X, Bio.twitter);
 
 function Contact() {
-  const formref = useRef(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+  const sendEmail = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = formRef.current;
 
-    if (formref.current) {
-      emailjs
-        .sendForm("service_ms4hkmb", "template_xkmmdsh", formref.current, {
+    if (isSending) return;
+
+    if (!form) {
+      toast.error("Unable to submit the contact form. Please try again.", {
+        position: "top-center",
+        theme: "dark",
+      });
+      return;
+    }
+
+    setIsSending(true);
+    try {
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.sendForm(
+        "service_ms4hkmb",
+        "template_xkmmdsh",
+        form,
+        {
           publicKey: "hD5rYgspgcWBm4mcL",
-        })
-        .then(
-          () => {
-            console.log("SUCCESS!");
-            toast.success("Message Send Successfully !", {
-              position: "top-center",
-              autoClose: 5000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: "dark",
-              transition: Bounce,
-            });
-          },
-          (error) => {
-            console.log("FAILED...", error.text);
-            toast.error(`FAILED to send Error : ${error}`, {
-              position: "top-center",
-              autoClose: 5000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: "dark",
-              transition: Bounce,
-            });
-          }
-        );
+        }
+      );
+      form.reset();
+      toast.success("Message sent successfully!", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+        transition: Bounce,
+      });
+    } catch (error) {
+      console.error("Failed to send contact form.", error);
+      toast.error("Unable to send your message. Please try again later.", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+        transition: Bounce,
+      });
+    } finally {
+      setIsSending(false);
     }
   };
   return (
@@ -67,18 +86,31 @@ function Contact() {
               className="all-social-media flex-1  my-8 mx-auto  lg:mb-2 "
             >
               <h6 className="text-4xl text-nowrap my-2 ml-2 ">Get In Touch</h6>
+              <div className="ml-2 mt-4 space-y-2 text-sm text-neutral-300">
+                <p>
+                  Email:{" "}
+                  <a
+                    className="underline underline-offset-2"
+                    href={`mailto:${CONTACT.email}`}
+                  >
+                    {CONTACT.email}
+                  </a>
+                </p>
+                <p>
+                  Phone:{" "}
+                  <a
+                    className="underline underline-offset-2"
+                    href={`tel:${CONTACT.phoneNo.replace(/\s/g, "")}`}
+                  >
+                    {CONTACT.phoneNo}
+                  </a>
+                </p>
+              </div>
               <motion.div className="mt-20 mb-6 ml-10  flex ">
-                <button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.open(
-                      `${
-                        import.meta.env.VITE_GITHUB ??
-                        "https://github.com/vishal065"
-                      }`,
-                      "_blank"
-                    );
-                  }}
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex justify-center items-center gap-2 group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-neutral-900 duration-500 hover:duration-500 underline underline-offset-2 hover:underline hover:underline-offset-4 origin-left hover:decoration-2 hover:text-neutral-300 relative bg-neutral-900 px-10 py-4 border text-left p-3 text-gray-50 text-base font-bold rounded-lg overflow-hidden after:absolute after:z-10 after:w-12 after:h-12 after:content[''] after:bg-sky-900 after:-left-8 after:top-8 after:rounded-full after:blur-lg hover:after:animate-pulse"
                 >
                   <svg
@@ -97,34 +129,25 @@ function Contact() {
                     ></path>
                   </svg>
                   Github
-                </button>
+                </a>
               </motion.div>
               <div className="flex gap-10">
-                {/* // */}
-                <FaInstagram
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.open(
-                      `${
-                        import.meta.env.VITE_INSTA ??
-                        "https://www.instagram.com/codewithvishal06"
-                      }`,
-                      "_blank"
-                    );
-                  }}
-                  className="w-14 h-14 text-5xl p-2 bg-gradient-to-br from-purple-600 via-red-600 to-yellow-400 rounded-full "
-                />
-                <button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.open(
-                      `${
-                        import.meta.env.VITE_LINKEDIN ??
-                        "https://www.linkedin.com/in/das-vishal-615b1b193/"
-                      }`,
-                      "_blank"
-                    );
-                  }}
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram
+                    aria-hidden="true"
+                    className="w-14 h-14 text-5xl p-2 bg-gradient-to-br from-purple-600 via-red-600 to-yellow-400 rounded-full "
+                  />
+                </a>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="group w-12 hover:w-44 h-12 hover:bg-sky-600 relative bg-sky-700 rounded text-neutral-50 duration-700 before:duration-700 before:hover:500 font-bold flex justify-start gap-2 items-center p-2 pr-6 before:absolute before:-z-10 before:left-8 before:hover:left-40 before:w-6 before:h-6 before:bg-sky-700 before:hover:bg-sky-600 before:rotate-45"
                 >
                   <svg
@@ -142,24 +165,18 @@ function Contact() {
                   <span className=" origin-left inline-flex duration-100 group-hover:duration-300 group-hover:delay-500 opacity-0 group-hover:opacity-100 border-l-2 px-1 transform scale-x-0 group-hover:scale-x-100 transition-all">
                     vishal
                   </span>
-                </button>
-                <button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.open(
-                      `${
-                        import.meta.env.VITE_X ??
-                        "https://x.com/CodeWithVishal6"
-                      }`,
-                      "_blank"
-                    );
-                  }}
+                </a>
+                <a
+                  href={twitterUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
                   className="cursor-pointer group block px-5 py-2 rounded-md bg-black/20 border border-white  text-white text-4xl font-bold shadow-2xl hover:scale-110 transition active:scale-90"
                 >
                   <span className="group-hover:[text-shadow:3px_3px_6px_var(--tw-shadow-color)] shadow-white">
                     𝕏
                   </span>
-                </button>
+                </a>
               </div>
             </motion.div>
             {/* form */}
@@ -170,16 +187,20 @@ function Contact() {
               className="flex-1 md:min-w-[350px] lg:min-w-[450px]  lg:ml-12 md:p-0 px-1 mx-auto"
             >
               <div className="max-w-[400px]  w-full  mx-auto bg-[#0d1b2a] rounded-lg shadow-md sm:px-10 md:px-6 p-4">
-                <form ref={formref} onSubmit={sendEmail}>
+                <form ref={formRef} onSubmit={sendEmail}>
                   <div className="mb-4">
                     <label className="block mb-2 text-gray-50" htmlFor="name">
                       Name{" "}
                     </label>
                     <input
+                      id="name"
                       placeholder="Your Name"
                       name="name"
                       className="w-full  p-2 border-b-2 border-yellow-400 bg-transparent outline-none focus:border-b-2 focus:border-yellow-600"
                       type="text"
+                      autoComplete="name"
+                      maxLength={100}
+                      required
                     />
                   </div>
                   <div className="mb-4">
@@ -192,6 +213,9 @@ function Contact() {
                       name="email"
                       id="email"
                       type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
                     />
                   </div>
                   <div className="mb-4">
@@ -207,14 +231,18 @@ function Contact() {
                       rows={5}
                       name="message"
                       id="message"
+                      maxLength={5000}
+                      required
                     ></textarea>
                   </div>
                   <div className="mb-4">
                     <button
                       className="w-full bg-[#F7AB0A] text-gray-700 font-semibold p-2 rounded transition-all hover:bg-[#FFC857]"
                       type="submit"
+                      disabled={isSending}
+                      aria-busy={isSending}
                     >
-                      Submit
+                      {isSending ? "Sending..." : "Submit"}
                     </button>
                   </div>
                 </form>
@@ -224,7 +252,7 @@ function Contact() {
         </div>
       </div>
       <div className=" h-8 text-lg">
-        <p>Made with love ❤️ and expertise 💻 by Vishal</p>
+        <p>Made with love ❤️ and expertise 💻 by Das Vishal</p>
       </div>
     </div>
   );

@@ -6,45 +6,11 @@ import Experience from "./Components/Experience";
 import Projects from "./Components/Projects";
 import Contact from "./Components/Contact";
 import { motion, useScroll } from "framer-motion";
-import { useEffect, useState } from "react";
-import Loading from "./Components/Loading/Loading";
-// import Eye from "./Components/Loading/Eye";
-// import Hand from "./Components/Loading/Hand";
 import Skills from "./Components/Skills";
+import Education from "./Components/Education";
 
 function App() {
   const { scrollYProgress } = useScroll();
-  const [loading, setLoading] = useState(true);
-  const [eye, setEye] = useState(true);
-  const [hand, setHand] = useState(true);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (hand) {
-        setLoading(false);
-      }
-      if (!loading) {
-        setEye(false);
-      }
-      if (!eye) {
-        setHand(false);
-      }
-      if (!hand) {
-        clearInterval(interval);
-      }
-    }, 800);
-    return () => clearInterval(interval);
-  }, [loading, eye, hand]);
-
-  if (loading)
-    return (
-      <div className=" overflow-hidden overflow-y-hidden">
-        {loading ? <Loading /> : null}
-        {/* {eye ? <Eye /> : <Hand />}
-        {hand ? <Hand /> : null} */}
-      </div>
-    );
-
   return (
     <>
       <motion.div
@@ -63,6 +29,7 @@ function App() {
           {/* <Technologies /> */}
           <Skills />
           <Experience />
+          <Education />
           <Projects />
           <Contact />
         </div>

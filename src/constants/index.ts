@@ -5,7 +5,7 @@ export const Bio = {
     "Full Stack Developer experienced in building fintech and payment systems using Node.js, NestJS, TypeScript, and React, with expertise in payment gateway integrations, pay-in and payout workflows, settlement processing, and AWS deployments.",
   github: "https://github.com/vishal065",
   resume:
-    "https://drive.google.com/file/d/1Xy4Zh6mPxthH-L8pbldjK5QXnRyfVLMj/view?usp=sharing",
+    "https://drive.google.com/file/d/1lBQ7lt3Tf_y4yuc-y9y_r70TVZu9B7kV/view",
   linkedin: "https://www.linkedin.com/in/das-vishal-615b1b193/",
   twitter: "https://x.com/CodeWithVishal6",
   insta:
